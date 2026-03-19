@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>хапни в'ялого</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff4d8d;
+    --yellow: #ffe94d;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --dark: #1a1a2e;
+    --card: #16213e;
+    --border: #0f3460;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255,77,141,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(46,204,113,0.1) 0%, transparent 50%);
+  }
+
+  h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 32px;
+    background: linear-gradient(135deg, var(--pink), var(--yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── Статична ілюстрація ── */
+  .static-image {
+    width: min(400px, 90vw);
+    height: 480px;
+    border-radius: 20px;
+    background: var(--card);
+    margin-bottom: 32px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Ігрова зона ── */
+  .game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .game-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+
+  #game-zone {
+    width: 300px;
+    height: 300px;
+    border: 2.5px solid var(--border);
+    border-radius: 20px;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.04),
+      0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  /* subtle grid inside game zone */
+  #game-zone::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    border-radius: 18px;
+  }
+
+  /* Accept button – centered, static */
+  #btn-accept {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(46,204,113,0.35);
+    transition: transform .2s, box-shadow .2s;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  #btn-accept:hover {
+    transform: translate(-50%, -50%) scale(1.07);
+    box-shadow: 0 10px 32px rgba(46,204,113,0.55);
+  }
+  #btn-accept:active { transform: translate(-50%, -50%) scale(0.97); }
+
+  /* Decline button – escapes */
+  #btn-decline {
+    position: absolute;
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(231,76,60,0.4);
+    transition: box-shadow .15s;
+    white-space: nowrap;
+    z-index: 3;
+  }
+  #btn-decline:hover { box-shadow: 0 6px 22px rgba(231,76,60,0.6); }
+
+  /* counter */
+  #escape-count {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+  #escape-count span { color: var(--pink); }
+</style>
+</head>
+<body>
+
+<h1>👉👌 розкумарся плєсєнь</h1>
+
+<!-- Блок 1: статична ілюстрація -->
+<div class="static-image">
+  <img src="./photo_2026-03-19_20-57-53.jpg" class="image" alt="Celebration GIF" style="width:100%; height:100%; object-fit:cover;">
+</div>
+
+<!-- Блок 2: ігрова зона -->
+<div class="game-wrapper">
+  <div id="game-zone">
+    <button id="btn-accept" onclick="acceptGreeting()">🎁 Прийняти привітання</button>
+    <button id="btn-decline" onmouseover="escapeButton()">✖ Не приймати</button>
+  </div>
+</div>
+
+<script>
+  // ── Game logic ────────────────────────────────────
+  const zone = document.getElementById('game-zone');
+  const btnDecline = document.getElementById('btn-decline');
+  const btnAccept = document.getElementById('btn-accept');
+  const countEl = document.getElementById('count');
+  let escapes = 0;
+
+  function getRect(el) {
+    return {
+      left: parseInt(el.style.left || 0),
+      top: parseInt(el.style.top || 0),
+      w: el.offsetWidth,
+      h: el.offsetHeight
+    };
+  }
+
+  function overlaps(ax, ay, aw, ah, bx, by, bw, bh, pad = 10) {
+    return !(ax + aw + pad < bx || bx + bw + pad < ax ||
+             ay + ah + pad < by || by + bh + pad < ay);
+  }
+
+  function escapeButton() {
+    const zW = zone.offsetWidth;
+    const zH = zone.offsetHeight;
+    const dW = btnDecline.offsetWidth;
+    const dH = btnDecline.offsetHeight;
+
+    // Accept button center coords (it's centered via transform)
+    const aW = btnAccept.offsetWidth;
+    const aH = btnAccept.offsetHeight;
+    const aX = (zW - aW) / 2;
+    const aY = (zH - aH) / 2;
+
+    let nx, ny, tries = 0;
+    do {
+      nx = Math.floor(Math.random() * (zW - dW));
+      ny = Math.floor(Math.random() * (zH - dH));
+      tries++;
+    } while (overlaps(nx, ny, dW, dH, aX, aY, aW, aH) && tries < 50);
+
+    btnDecline.style.left = nx + 'px';
+    btnDecline.style.top  = ny + 'px';
+
+    escapes++;
+    countEl.textContent = escapes;
+  }
+
+  function acceptGreeting() {
+    window.open('https://www.youtube.com/watch?v=pI48W61Ulbc&list=RDpI48W61Ulbc&start_radio=1', '_blank');
+  }
+
+  // Initial position for decline button
+  btnDecline.style.left = '200px';
+  btnDecline.style.top  = '20px';
+</script>
+</body>
+</html>
